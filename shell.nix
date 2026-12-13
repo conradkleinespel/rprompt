@@ -1,14 +1,13 @@
 {pkgs ? import <nixpkgs> {}}:
 pkgs.mkShell {
   nativeBuildInputs = with pkgs; [
-    cargo-tarpaulin
     rustup
-    pkgsCross.mingwW64.stdenv.cc
-    wineWowPackages.stable
+    pkgsCross.mingw-msvcrt-x86_64.stdenv.cc
+    wineWow64Packages.stable
     emscripten
   ];
   buildInputs = with pkgs; [
-    pkgsCross.mingwW64.windows.pthreads
+    pkgsCross.mingw-msvcrt-x86_64.windows.pthreads
     nodejs
   ];
   shellHook = ''
