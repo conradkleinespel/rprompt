@@ -11,7 +11,7 @@ keywords = ["prompt", "readline"]
 edition = "2024"
 
 [dependencies]
-rtoolbox = { path = "../rtoolbox", version = "0.0" }
+rtoolbox = { version = "0.0" }
 
 [target.'cfg(windows)'.dependencies.windows-sys]
 version = "0.101"
