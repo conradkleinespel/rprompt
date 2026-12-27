@@ -12,11 +12,11 @@ name: Rust
 
 jobs:
   test:
-    name: Test on ${{ matrix.os }}
+    name: Test rprompt on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
 
     steps:
       - name: Checkout code
@@ -29,9 +29,14 @@ jobs:
           sudo apt-get install -y emscripten
 
       - name: Install Rust toolchain
+        if: matrix.os == 'ubuntu-latest'
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-emscripten
+
+      - name: Install Rust toolchain
+        if: matrix.os != 'ubuntu-latest'
+        uses: dtolnay/rust-toolchain@stable
 
       # Cache cargo dependencies
       - uses: actions/cache@v4
