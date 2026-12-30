@@ -1,6 +1,7 @@
 # Rustastic Prompt
 
-`rprompt` makes it easy to prompt for input in a console application on all platforms, Unix and Windows alike.
+`rprompt` makes it easy to prompt for input in a console application on all
+platforms, Unix and Windows alike.
 
 ## Usage
 
@@ -30,7 +31,8 @@ assert_eq!(name, "Foobar");
 
 See examples and docs at [https://docs.rs/rprompt](https://docs.rs/rprompt).
 
-See [UPGRADE.md](UPGRADE.md) for the upgrade guide when coming from an older version.
+See [UPGRADE.md](UPGRADE.md) for the upgrade guide when coming from an older
+version.
 
 ## License
 

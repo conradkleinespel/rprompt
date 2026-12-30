@@ -17,12 +17,12 @@ available as deprecated compatibility shims that emit warnings.
 
 ### API mapping
 
-| 2.2 API | 2.3 addition / note |
-| --- | --- |
-| `read_reply_from_bufread(&mut reader)` | deprecated; use `read_reply_with_config(ConfigBuilder::new().input_reader(&mut reader).output_discard().build())` |
+| 2.2 API                                                       | 2.3 addition / note                                                                                                                   |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `read_reply_from_bufread(&mut reader)`                        | deprecated; use `read_reply_with_config(ConfigBuilder::new().input_reader(&mut reader).output_discard().build())`                     |
 | `prompt_reply_from_bufread(&mut reader, &mut writer, prompt)` | deprecated; use `prompt_reply_with_config(prompt, ConfigBuilder::new().input_reader(&mut reader).output_writer(&mut writer).build())` |
-| `read_reply()` | unchanged; or configure `read_reply_with_config` |
-| `prompt_reply(prompt)` | unchanged; or configure `prompt_reply_with_config` |
+| `read_reply()`                                                | unchanged; or configure `read_reply_with_config`                                                                                      |
+| `prompt_reply(prompt)`                                        | unchanged; or configure `prompt_reply_with_config`                                                                                    |
 
 ### Before and after
 
@@ -68,23 +68,26 @@ See `examples/migrate_220_to_230.rs` for a runnable 2.2-to-2.3 example.
 
 ### Patch Versions (`x.y.Z`)
 
-- **Definition**: Bug fixes, performance improvements, and minor documentation updates.
+- **Definition**: Bug fixes, performance improvements, and minor documentation
+  updates.
 - **Compatibility**: Fully backward-compatible. No breaking changes.
 - **User Action**: Safe to upgrade without code modifications.
 
 ### Minor Versions (`x.Y.z`)
 
 - **Definition**: New features, enhancements, and deprecations.
-- **Compatibility**: Backward-compatible. Deprecated APIs remain functional but emit warnings.
+- **Compatibility**: Backward-compatible. Deprecated APIs remain functional but
+  emit warnings.
 - **User Action**:
-    1. Upgrade to the latest minor version.
-    2. Address deprecation warnings to prepare for the next major version.
+  1. Upgrade to the latest minor version.
+  2. Address deprecation warnings to prepare for the next major version.
 
 ### Major Versions (`X.y.z`)
 
-- **Definition**: Breaking changes, API redesigns, or significant architectural shifts.
+- **Definition**: Breaking changes, API redesigns, or significant architectural
+  shifts.
 - **Compatibility**: Not backward-compatible. Deprecated APIs may be removed.
 - **User Action**:
-    1. Upgrade to the latest minor version of the current major release.
-    2. Fix all deprecation warnings.
-    3. Upgrade to the next major version.
+  1. Upgrade to the latest minor version of the current major release.
+  2. Fix all deprecation warnings.
+  3. Upgrade to the next major version.
